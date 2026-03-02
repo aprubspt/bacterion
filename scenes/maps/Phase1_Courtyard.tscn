@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://c03qgrbvp7dx4"]
+
+[ext_resource type="PackedScene" uid="uid://ctvtb3gu4s3m6" path="res://scenes/players/player.tscn" id="1_ciohy"]
+[ext_resource type="PackedScene" uid="uid://c08tdynm578ya" path="res://scenes/players/bot.tscn" id="2_2xust"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2xust"]
+albedo_color = Color(1, 1, 0.023529412, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7tcdk"]
+albedo_color = Color(1, 1, 0.023529412, 1)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_ciohy"]
+
+[node name="Phase1Courtyard" type="Node3D" unique_id=814851961]
+
+[node name="MapGeometry" type="CSGCombiner3D" parent="." unique_id=2072391555]
+use_collision = true
+
+[node name="Floor" type="CSGBox3D" parent="MapGeometry" unique_id=238655294]
+size = Vector3(60, 1, 60)
+
+[node name="Courtyard" type="CSGBox3D" parent="MapGeometry" unique_id=1040962723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+size = Vector3(30, 0.1, 30)
+
+[node name="Wall_Left" type="CSGBox3D" parent="MapGeometry" unique_id=59825316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 2, 0)
+size = Vector3(1, 4, 60)
+
+[node name="Wall_Right" type="CSGBox3D" parent="MapGeometry" unique_id=1856509495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2, 0)
+size = Vector3(1, 4, 60)
+
+[node name="Wall_Top" type="CSGBox3D" parent="MapGeometry" unique_id=1836775167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -30)
+size = Vector3(60, 4, 1)
+
+[node name="Wall_Bottom" type="CSGBox3D" parent="MapGeometry" unique_id=163965700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 30)
+size = Vector3(60, 4, 1)
+
+[node name="Block_TopLeft" type="CSGBox3D" parent="MapGeometry" unique_id=2038422327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 2.5, -23)
+size = Vector3(14, 5, 14)
+
+[node name="Block_TopRight" type="CSGBox3D" parent="MapGeometry" unique_id=288919165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 2.5, -23)
+size = Vector3(14, 5, 14)
+
+[node name="Block_BottomLeft" type="CSGBox3D" parent="MapGeometry" unique_id=676395459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 2.5, 23)
+size = Vector3(14, 5, 14)
+
+[node name="Block_BottomRight" type="CSGBox3D" parent="MapGeometry" unique_id=1919690809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 2.5, 23)
+size = Vector3(14, 5, 14)
+
+[node name="Cover_1" type="CSGBox3D" parent="MapGeometry" unique_id=474340163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2.5, -8)
+size = Vector3(3, 4, 3)
+
+[node name="Cover_2" type="CSGBox3D" parent="MapGeometry" unique_id=1837923677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -6)
+size = Vector3(3, 4, 3)
+
+[node name="Cover_3" type="CSGBox3D" parent="MapGeometry" unique_id=370241164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2.5, 0)
+size = Vector3(3, 4, 3)
+
+[node name="Cover_4" type="CSGBox3D" parent="MapGeometry" unique_id=610017973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.5, 8)
+size = Vector3(3, 4, 3)
+
+[node name="Cover_5" type="CSGBox3D" parent="MapGeometry" unique_id=441462443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 6)
+size = Vector3(3, 4, 3)
+
+[node name="Cover_6" type="CSGBox3D" parent="MapGeometry" unique_id=721100460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.5, 0)
+size = Vector3(3, 4, 3)
+
+[node name="Site_A" type="CSGBox3D" parent="MapGeometry" unique_id=1530917251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.6, -20)
+size = Vector3(8, 0.1, 8)
+material = SubResource("StandardMaterial3D_2xust")
+
+[node name="Site_B" type="CSGBox3D" parent="MapGeometry" unique_id=482991182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.6, 20)
+size = Vector3(8, 0.1, 8)
+material = SubResource("StandardMaterial3D_7tcdk")
+
+[node name="Player" parent="MapGeometry" unique_id=91629990 instance=ExtResource("1_ciohy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2, -20)
+
+[node name="Bot" parent="MapGeometry" unique_id=32102635 instance=ExtResource("2_2xust")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, 20)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1135930934]
+transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, -0.49999997, 0.49999997, 0, 0, 0)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=669782696]
+navigation_mesh = SubResource("NavigationMesh_ciohy")

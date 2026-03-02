@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://caenfhn5f0t83"]
+
+[ext_resource type="PackedScene" uid="uid://ctvtb3gu4s3m6" path="res://scenes/players/player.tscn" id="1_ybdod"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_r2i1g"]
+size = Vector3(20, 0.5, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ce4kw"]
+size = Vector3(20, 0.5, 20)
+
+[sub_resource type="Environment" id="Environment_ybdod"]
+background_mode = 2
+
+[node name="TestMap" type="Node3D" unique_id=404513687]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=288222581]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=473630302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038805485, -0.050930977, 0.010507584)
+mesh = SubResource("BoxMesh_r2i1g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2084742795]
+shape = SubResource("BoxShape3D_ce4kw")
+
+[node name="Player" parent="." unique_id=91629990 instance=ExtResource("1_ybdod")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=367647701]
+transform = Transform3D(0.70710677, 0.49999997, -0.49999997, 0, 0.70710677, 0.70710677, 0.70710677, -0.49999997, 0.49999997, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=12799235]
+environment = SubResource("Environment_ybdod")

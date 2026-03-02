@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c08tdynm578ya"]
+
+[ext_resource type="Script" uid="uid://5y5h5v35lwnc" path="res://scripts/bot_controller.gd" id="1_26ggl"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0ae0c"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_26ggl"]
+
+[node name="Bot" type="CharacterBody3D" unique_id=32102635 groups=["bots"]]
+script = ExtResource("1_26ggl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=11078676]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_0ae0c")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1718994075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_26ggl")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1154548464]
